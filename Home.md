@@ -45,3 +45,20 @@ Enemies typically wander or patrol a set area. Patrols can setup by with either 
 
 Very simple - don't assign a command at all. The default Comhead value of 0 will make an NPC simply wait until an enemy approaches them. Note that the Angle value for the NPC is important here, this is what determines the direction they are facing. This uses the values 0 - 7 for the 8 points of the compass. This is in relation to where North is on the map, with 0 as facing due South, 2 as West, 4 as North, and 6 as East.
 
+## Advanced Command Techniques
+
+The following are more advanced techniques to achieve things in-game that may not be obvious to beginner designers
+
+### Breaking out of loops
+
+The LOOP_COM command serves to make an NPC loop through a set of commands forever. However, in fact it is possible to break out of a loop if the right flag is used and a follow up command of the right kind is set in the Next field. Specifically, an UNTIL command will break out of a loop. This allows, for example, to cause a peep to follow a patrol, until an outcome is met (e.g. another NPC/Group is dead). Note that naturally the character will only break out once they hit the loop point, so if they have a long patrol route, they will keep following that until the end.
+
+### Invisible NPCs and Stagehands
+
+One of the most powerful commands available to level designers is the PING_EXIST command. This command when run in an NPC's command chain will toggle their visibility state. Invisible NPCs cannot be seen, and just as importantly, cannot be injured. Note they _can_ attack other peeps if instructed to, so it's important not to unwittingly send an invincible super soldier after the player...
+There are two main uses for this command - firstly simply for setting ambushes and other similar effects up. By hiding an NPC, the player obviously can't see they are there, making it great for surprises. The converse is also true, and making an NPC invisible can be a way to make it look like they have entered a building or otherwise moved out of play.
+
+The second use is for so called "stagehand" characters. These are used throughout the final game, and are simply NPCs tasked with perform actions to make the game look more alive and more complex than it really is. Sometime they are simply used as timers for events (an invisible NPC walking from point A to B to trigger something happening), or for destructively changing the scenery (e.g. blowing themselves up to mimic an airstrike or remove a bridge). Others they are used for "directing" cut scenes by acting as containers to run the commands that move the camera around during these events. They are also commonly used for traps, which despite how they look are in fact just hidden NPCs throwing KO Gas, or calling in Satellite Rain strikes, etc.
+
+If a peep is set as invisible in a level file, then a PING_EXIST command will make them visible. If they are visible, then it will hide them. 
+The command PING_P_V can be used to reveal or hide other characters or vehicles. As vehicles cannot run commands directly themselves, if a vehicle must be hidden/revealed, a peep character must use PING_P_V on it to perform the needed action. There's also a flag needed to allow vehicles with occupants to be hidden by the command.
