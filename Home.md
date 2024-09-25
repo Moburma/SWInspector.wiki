@@ -25,4 +25,23 @@ Clicking on the Group Relations button will show the window as above. What this 
 At the bottom of the window is a set of 8 boxes with numbers in. These show show which other groups are guardians of _this_ group. What this means is the listed group will actively defend the current group in combat. If a member of the current group is attacked by a third group, the group listed here will react to that group as if they had been attacked themselves. Again this is used for members of the same faction (e.g. syndicate agents in different groups), but also inter-faction protection such as police protecting civilians.
 
 
+## Common Peep Tasks
+
+A list of common behaviours in the game and how these are achieved command-wise:
+
+### Wandering civilian NPCS
+
+Extremely simple, these characters are simply assigned the WAND_TIME command, with the time value set to 9999. This will cause them to roam the map indefinitely.
+
+### Civilians driving cars
+
+Also very simple. Here the peep is simply given a USE_VEHICLE command, and then again assigned a WAND_TIME command with time value set to 9999. Wandering in a vehicle causes the character to randomly drive around the roads. For best effect, start the peep at the exact same coordinates as their vehicle, and they will be driving it the instant the level begins.
+
+### Patrols
+
+Enemies typically wander or patrol a set area. Patrols can setup by with either a GO_TO_POINT or RUN_TO_POINT command, depending on if the character should run or walk between points. Arg1 set the radius of the point that needs to be reached, larger numbers (say 10 or 20) produce a bigger destination marker, smaller (e.g. 1 or 2) produce smaller ones. Use smaller for precise patrols, larger for less precise ones (this can be useful for busier areas in terms of other NPCs, or for flying vehicles patrolling). Once the main points of the patrol are defined, the patrol loop must be set using a LOOP_COM command that points to the first GO_TO command number as its OtherThing value. Do **not** try and loop a route by making the last command have the first one as its Next command, this will crash the game. 
+
+### Standing Guard/Waiting
+
+Very simple - don't assign a command at all. The default Comhead value of 0 will make an NPC simply wait until an enemy approaches them. Note that the Angle value for the NPC is important here, this is what determines the direction they are facing. This uses the values 0 - 7 for the 8 points of the compass. This is in relation to where North is on the map, with 0 as facing due South, 2 as West, 4 as North, and 6 as East.
 
